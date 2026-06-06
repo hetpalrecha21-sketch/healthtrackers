@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Default-deny Catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Pre-requisites & Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 3. Helper Functions
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // 4. Validation Blueprints
+    function isValidUser(data) {
+      return data.uid == request.auth.uid 
+        && data.email is string
+        && (data.name == null || data.name is string)
+        && (data.theme == null || data.theme is string)
+        && (data.enabledTrackers == null || data.enabledTrackers is map);
+    }
+
+    function isValidTrackerEntry(data) {
+      return data.id is string 
+        && data.uid == request.auth.uid
+        && data.createdAt is string
+        && data.patientName is string
+        && data.trackerType is string
+        && data.trackerType.size() <= 40
+        && data.weekStart is string
+        && (data.ratings == null || data.ratings is map)
+        && (data.medicines == null || data.medicines is list);
+    }
+
+    // 5. Match Blocks
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(incoming());
+      allow update: if isOwner(userId) && isValidUser(incoming())
+                       && incoming().uid == existing().uid
+                       && incoming().email == existing().email;
+      allow delete: if false;
+
+      match /entries/{entryId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(entryId) && isValidTrackerEntry(incoming());
+        allow update: if isOwner(userId) && isValidId(entryId) && isValidTrackerEntry(incoming())
+                         && incoming().id == existing().id
+                         && incoming().uid == existing().uid;
+        allow delete: if isOwner(userId) && isValidId(entryId);
+      }
+    }
+  }
+}

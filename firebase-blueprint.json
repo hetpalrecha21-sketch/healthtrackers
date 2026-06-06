@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account settings and enabled trackers details.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The firebase auth unique user identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "The display name of the patient"
+        },
+        "email": {
+          "type": "string",
+          "description": "The account email address"
+        },
+        "enabledTrackers": {
+          "type": "object",
+          "description": "Enabled clinical trackers (anxiety, depression)"
+        },
+        "theme": {
+          "type": "string",
+          "description": "Active visual theme preference"
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "TrackerEntry": {
+      "title": "Symptom Tracker Entry",
+      "description": "A single clinical symptom monitoring log entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique document ID"
+        },
+        "uid": {
+          "type": "string",
+          "description": "The firebase auth ID of the owner"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The timestamp when the entry was compiled"
+        },
+        "patientName": {
+          "type": "string",
+          "description": "Display name of the patient"
+        },
+        "trackerType": {
+          "type": "string",
+          "enum": ["anxiety", "depression", "both", "adult_symptom_checklist"],
+          "description": "Type of symptom diary logged"
+        },
+        "weekStart": {
+          "type": "string",
+          "description": "Assessment daily log date or start of range"
+        },
+        "weekEnd": {
+          "type": "string",
+          "description": "End range date for summaries"
+        },
+        "ratings": {
+          "type": "object",
+          "description": "Record mapping symptom IDs to arrays of daily rating values"
+        },
+        "depressionSadness": {
+          "type": "array",
+          "description": "Sadness/feeling strings"
+        },
+        "depressionSleep": {
+          "type": "array",
+          "description": "Sleep hours array"
+        },
+        "depressionWeight": {
+          "type": "string",
+          "description": "Optional physical notes on patterns"
+        },
+        "medicines": {
+          "type": "array",
+          "description": "List of active prescription items during log"
+        },
+        "periodLength": {
+          "type": "number",
+          "description": "Assessment period block"
+        }
+      },
+      "required": ["id", "uid", "createdAt", "patientName", "trackerType", "weekStart"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "The user profile document containing preferences and active setup."
+    },
+    "/users/{userId}/entries/{entryId}": {
+      "schema": "TrackerEntry",
+      "description": "Collection of symptom tracker logs owned by the authenticated user."
+    }
+  }
+}

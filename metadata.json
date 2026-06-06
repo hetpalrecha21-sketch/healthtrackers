@@ -1,0 +1,6 @@
+{
+  "name": "Weekly Symptom Tracker",
+  "description": "A clinically styled tracker for daily anxiety and depression metrics, medication logs, and structured progress analysis dossiers for professional review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

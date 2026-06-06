@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --animate-slide-in: slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes slide-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+/* Custom Scrollbar Styling */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.05);
+  border-radius: 9999px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(30, 41, 59, 0.25);
+  border-radius: 9999px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(241, 245, 249, 0.3);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 41, 59, 0.4);
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(241, 245, 249, 0.45);
+}
+
+/* For Firefox */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(30, 41, 59, 0.25) rgba(15, 23, 42, 0.05);
+}
+
+.dark .custom-scrollbar {
+  scrollbar-color: rgba(241, 245, 249, 0.3) rgba(255, 255, 255, 0.05);
+}
+
+@media print {
+  /* 1. Global Print Reset - force high-contrast pure black ink on clean white background */
+  html, body {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+    margin: 1.2cm 1cm !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 2. Absolute Hiding of Interactive/Navigation Controls, Headers, Buttons, etc. */
+  .no-print,
+  #header-back-arrow,
+  button,
+  header,
+  footer,
+  aside,
+  nav,
+  input,
+  select,
+  textarea,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* 3. Layout expansion - force elements to cover full physical page width */
+  #root,
+  #app-root,
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 4. Reset card styles, borders, shadows, backgrounds */
+  div[class*="rounded-3xl"], 
+  div[class*="rounded-2xl"],
+  div[class*="bg-"] {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* 5. Typography tuning for clinical document vibes */
+  h1 {
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 19pt !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.015em !important;
+    margin-bottom: 6pt !important;
+    color: #000000 !important;
+  }
+
+  h2, h3 {
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 11pt !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    margin-top: 14pt !important;
+    margin-bottom: 6pt !important;
+    color: #000000 !important;
+    page-break-after: avoid; /* Prevent headings being orphaned alone at the bottom of the page */
+  }
+
+  p, span, li, td, th {
+    color: #111111 !important;
+  }
+
+  /* 6. Layout structures */
+  .grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12pt !important;
+  }
+
+  /* Explicit sizing for Patient Info card during prints */
+  div[class*="grid-cols-2"],
+  div[class*="grid-cols-1"] {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 10pt !important;
+    border-radius: 6px !important;
+    background-color: #f8fafc !important; /* Tint looks nice on PDFs */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 7. Clinical Data Tables styling */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-top: 10pt !important;
+    margin-bottom: 12pt !important;
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  th {
+    font-family: "Inter", sans-serif !important;
+    font-weight: 700 !important;
+    background-color: #f1f5f9 !important; /* light visual contrast */
+    color: #000000 !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 5pt 7pt !important;
+    font-size: 8pt !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 4.5pt 6pt !important;
+    font-size: 8.5pt !important;
+    vertical-align: middle !important;
+  }
+
+  /* Average and highlighted rows */
+  tr[class*="bgSubCard"] td,
+  tr[class*="bg-slate"] td,
+  tr:last-child td {
+    background-color: #f8fafc !important;
+    font-weight: 700 !important;
+    border-top: 1.5px solid #64748b !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 8. Paragraph Narrative styling */
+  div[class*="border p-5 rounded-2xl"],
+  div[class*="bgSubCard"] {
+    border: 1px solid #cbd5e1 !important;
+    background-color: #f8fafc !important;
+    padding: 12pt !important;
+    border-radius: 6px !important;
+    font-size: 9pt !important;
+    line-height: 1.45 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .page-break {
+    page-break-before: always !important;
+  }
+}
